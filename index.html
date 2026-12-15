@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAIAN - Sabor Único | Menú Digital</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <!-- 1. VISTA DE BIENVENIDA -->
+    <header id="inicio" class="landing-hero">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <img src="img/logo.jpg" alt="Daian Logo" class="logo-img">
+                <span>DAIAN</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">INICIO</a></li>
+                <li><a href="#menu-seccion" onclick="mostrarMenu()">MENÚ</a></li>
+                <li><a href="#contacto">CONTACTO</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-container">
+            <div class="hero-tagline">SABOR ÚNICO • ALITAS, COSTILLAS & PARRILLADAS</div>
+            <h1 class="hero-title">DAIAN</h1>
+            <p class="hero-subtitle">Ven y disfruta de los mejores sabores en un solo lugar. ¡Descubre nuestro menú irresistible!!</p>
+            
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="mostrarMenu()">
+                    <i class="fa-solid fa-utensils"></i> Ver Menú Digital
+                </button>
+                <a href="#contacto" class="btn btn-outline">
+                    <i class="fa-solid fa-phone"></i> Contacto
+                </a>
+            </div>
+
+            <div class="hero-previews">
+                <div class="preview-mini-card" onclick="mostrarMenuYFiltrar('alitas')">
+                    <img src="img/alitas.jpg" alt="Alitas">
+                    <div class="mini-info">
+                        <h4>Alitas Crujientes</h4>
+                        <span>Haz clic para ver más opciones • $50 MXN</span>
+                    </div>
+                </div>
+                <div class="preview-mini-card" onclick="mostrarMenuYFiltrar('parrillero')">
+                    <img src="img/parrillero.jpg" alt="Plato Parrillero">
+                    <div class="mini-info">
+                        <h4>Plato Parrillero</h4>
+                        <span>Carnes a la parrilla • $95 MXN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. SECCIÓN DEL MENÚ INTERACTIVO -->
+    <main id="menu-seccion" class="menu-app-section">
+        <div class="menu-container">
+            <div class="menu-app-header">
+                <div class="app-user-bar">
+                    <div>
+                        <span class="greeting">¡Buen provecho!</span>
+                        <h2 class="app-title">Elige tus antojos</h2>
+                    </div>
+                    <img src="img/logo.jpg" alt="Daian" class="app-avatar">
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="buscador" placeholder="Busca tu comida favorita..." onkeyup="filtrarProductos()">
+                </div>
+
+                <div class="category-scroll">
+                    <button class="cat-pill active" onclick="filtrarCategoria('todos', this)">
+                        <i class="fa-solid fa-border-all"></i> Todos
+                    </button>
+                    <button class="cat-pill" onclick="filtrarCategoria('alitas', this)">
+                        <i class="fa-solid fa-drumstick-bite"></i> Alitas
+                    </button>
+                    <button class="cat-pill" onclick="filtrarCategoria('costillas', this)">
+                        <i class="fa-solid fa-bacon"></i> Costillas
+                    </button>
+                    <button class="cat-pill" onclick="filtrarCategoria('combinadas', this)">
+                        <i class="fa-solid fa-plate-wheat"></i> Combinadas
+                    </button>
+                    <button class="cat-pill" onclick="filtrarCategoria('parrillero', this)">
+                        <i class="fa-solid fa-fire"></i> Parrillero
+                    </button>
+                    <button class="cat-pill" onclick="filtrarCategoria('postres', this)">
+                        <i class="fa-solid fa-ice-cream"></i> Waffles y Crepas
+                    </button>
+                    <button class="cat-pill" onclick="filtrarCategoria('bebidas', this)">
+                        <i class="fa-solid fa-mug-hot"></i> Frappés
+                    </button>
+                </div>
+            </div>
+
+            <div class="products-grid" id="lista-productos">
+                <!-- Alitas -->
+                <div class="product-card" data-category="alitas" onclick="abrirProducto('alitas')">
+                    <div class="card-img-wrapper">
+                        <img src="img/alitas.jpg" alt="Alitas">
+                        <span class="tag-badge">3 opciones</span>
+                    </div>
+                    <div class="card-details">
+                        <h3>Alitas</h3>
+                        <p class="desc-short">Alitas, Mango Habanero o Salsa Casera</p>
+                        <p class="tap-hint"><i class="fa-solid fa-hand-pointer"></i> Haz clic para ver más opciones</p>
+                        <div class="card-footer">
+                            <span class="price">$50 MXN</span>
+                            <button class="btn-add"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Costillas -->
+                <div class="product-card" data-category="costillas" onclick="abrirProducto('costillas')">
+                    <div class="card-img-wrapper">
+                        <img src="img/costillas.jpg" alt="Costillas">
+                        <span class="tag-badge">3 opciones</span>
+                    </div>
+                    <div class="card-details">
+                        <h3>Costillas</h3>
+                        <p class="desc-short">Costillas, Mango Habanero o Salsa Casera</p>
+                        <p class="tap-hint"><i class="fa-solid fa-hand-pointer"></i> Haz clic para ver más opciones</p>
+                        <div class="card-footer">
+                            <span class="price">$80 MXN</span>
+                            <button class="btn-add"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Combinadas -->
+                <div class="product-card" data-category="combinadas" onclick="abrirProducto('combinadas')">
+                    <div class="card-img-wrapper">
+                        <img src="img/combinadas.jpg" alt="Combinadas">
+                        <span class="tag-badge">3 opciones</span>
+                    </div>
+                    <div class="card-details">
+                        <h3>Combinadas</h3>
+                        <p class="desc-short">Normales, Mango Habanero o Caseras</p>
+                        <p class="tap-hint"><i class="fa-solid fa-hand-pointer"></i> Haz clic para ver más opciones</p>
+                        <div class="card-footer">
+                            <span class="price">$75 MXN</span>
+                            <button class="btn-add"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plato Parrillero -->
+                <div class="product-card" data-category="parrillero" onclick="abrirProducto('parrillero')">
+                    <div class="card-img-wrapper">
+                        <img src="img/parrillero.jpg" alt="Plato Parrillero">
+                        <span class="tag-badge">Parrilla</span>
+                    </div>
+                    <div class="card-details">
+                        <h3>Plato Parrillero</h3>
+                        <p class="desc-short">Carnes asadas, chorizo y queso derretido</p>
+                        <p class="tap-hint"><i class="fa-solid fa-hand-pointer"></i> Haz clic para ver detalles</p>
+                        <div class="card-footer">
+                            <span class="price">$95 MXN</span>
+                            <button class="btn-add"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Waffles -->
+                <div class="product-card" data-category="postres" onclick="abrirProducto('waffles')">
+                    <div class="card-img-wrapper">
+                        <img src="img/waffles.jpg" alt="Waffles">
+                        <span class="tag-badge">Frutas y toppings</span>
+                    </div>
+                    <div class="card-details">
+                        <h3>Waffles</h3>
+                        <p class="desc-short">Frutas y toppings a elegir</p>
+                        <p class="tap-hint"><i class="fa-solid fa-hand-pointer"></i> Haz clic para ver más opciones</p>
+                        <div class="card-footer">
+                            <span class="price">$40 MXN</span>
+                            <button class="btn-add"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crepas -->
+                <div class="product-card" data-category="postres" onclick="abrirProducto('crepas')">
+                    <div class="card-img-wrapper">
+                        <img src="img/crepas.jpg" alt="Crepas">
+                        <span class="tag-badge">Frutas y toppings</span>
+                    </div>
+                    <div class="card-details">
+                        <h3>Crepas</h3>
+                        <p class="desc-short">Frutas y toppings a elegir</p>
+                        <p class="tap-hint"><i class="fa-solid fa-hand-pointer"></i> Haz clic para ver más opciones</p>
+                        <div class="card-footer">
+                            <span class="price">$40 MXN</span>
+                            <button class="btn-add"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frappés -->
+                <div class="product-card" data-category="bebidas" onclick="abrirProducto('frappes')">
+                    <div class="card-img-wrapper">
+                        <img src="img/frappes-varios.jpg" alt="Frappés">
+                        <span class="tag-badge">5 sabores</span>
+                    </div>
+                    <div class="card-details">
+                        <h3>Frappés</h3>
+                        <p class="desc-short">Oreo, Mazapán, Gansito, Chocolate, Moca</p>
+                        <p class="tap-hint"><i class="fa-solid fa-hand-pointer"></i> Haz clic para ver más opciones</p>
+                        <div class="card-footer">
+                            <span class="price">$45 MXN</span>
+                            <button class="btn-add"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 3. MODAL DE DETALLE -->
+    <div id="modal-detalle" class="modal-overlay">
+        <div class="modal-content">
+            <button class="btn-close-modal" onclick="cerrarDetalle()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-hero-img">
+                <img id="modal-img" src="" alt="Producto">
+            </div>
+            <div class="modal-body">
+                <div class="modal-title-row">
+                    <h2 id="modal-title">Nombre</h2>
+                    <span id="modal-price" class="modal-price-tag">$0 MXN</span>
+                </div>
+                <div class="rating-row">
+                    <span class="stars"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <span class="badge-tag">DAIAN</span>
+                </div>
+                <p id="modal-desc" class="modal-description"></p>
+
+                <!-- Opciones dinámicas -->
+                <div id="modal-opciones" class="customize-section"></div>
+
+                <div class="modal-action-row">
+                    <div class="qty-selector">
+                        <button onclick="cambiarCantidad(-1)"><i class="fa-solid fa-minus"></i></button>
+                        <span id="qty-number">1</span>
+                        <button onclick="cambiarCantidad(1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <button class="btn btn-order" onclick="enviarPedidoWhatsApp()">
+                        <i class="fa-brands fa-whatsapp"></i> Ordenar por WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. PIE DE PÁGINA CON GENERADOR QR -->
+    <footer id="contacto" class="footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>DAIAN - Sabor Único</h3>
+                <p><i class="fa-solid fa-utensils"></i> Alitas, Costillas, Plato Parrillero y Postres</p>
+                <p><i class="fa-brands fa-whatsapp"></i> Pedidos al: +52 55 1234 5678</p>
+                <p>© 2026 DAIAN. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-qr">
+                <h4>Menú Digital en QR</h4>
+                <p>Escanea con tu celular para abrir este menú:</p>
+                <div id="qrcode" class="qr-box"></div>
+                <button class="btn btn-outline" onclick="descargarQR()">
+                    <i class="fa-solid fa-download"></i> Descargar QR
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const catalogo = {
+            alitas: {
+                titulo: "Alitas",
+                precio: "$50 MXN",
+                precioNum: 50,
+                img: "img/alitas.jpg",
+                desc: "Selecciona la preparación de tus alitas:",
+                grupos: [
+                    {
+                        titulo: "Opciones de Alitas",
+                        tipo: "radio",
+                        name: "opcion_alitas",
+                        items: [
+                            { label: "Alitas", img: "img/alitas.jpg", checked: true },
+                            { label: "Alitas mango habanero", img: "img/alitas-mango.jpg" },
+                            { label: "Alitas con salsa casera", img: "img/alitas-casera.jpg" }
+                        ]
+                    }
+                ]
+            },
+            costillas: {
+                titulo: "Costillas",
+                precio: "$80 MXN",
+                precioNum: 80,
+                img: "img/costillas.jpg",
+                desc: "Selecciona la preparación de tus costillas:",
+                grupos: [
+                    {
+                        titulo: "Opciones de Costillas",
+                        tipo: "radio",
+                        name: "opcion_costillas",
+                        items: [
+                            { label: "Costillas", img: "img/costillas.jpg", checked: true },
+                            { label: "Costillas con mango habanero", img: "img/costillas-mango.jpg" },
+                            { label: "Costillas con salsa casera", img: "img/costillas-casera.jpg" }
+                        ]
+                    }
+                ]
+            },
+            combinadas: {
+                titulo: "Combinadas",
+                precio: "$75 MXN",
+                precioNum: 75,
+                img: "img/combinadas.jpg",
+                desc: "Alitas y costillas juntas. Elige tu versión favorita:",
+                grupos: [
+                    {
+                        titulo: "Opciones de Combinadas",
+                        tipo: "radio",
+                        name: "opcion_combinadas",
+                        items: [
+                            { label: "Combinadas normales", img: "img/combinadas.jpg", checked: true },
+                            { label: "Combinadas mango habanero", img: "img/combinadas-mango.jpg" },
+                            { label: "Combinadas caseras", img: "img/combinadas-casera.jpg" }
+                        ]
+                    }
+                ]
+            },
+            parrillero: {
+                titulo: "Plato Parrillero",
+                precio: "$240 MXN",
+                precioNum: 95,
+                img: "img/parrillero.jpg",
+                desc: "Plato parrillero con carnes asadas, chorizo, queso fundido y tortillas.",
+                grupos: [
+                    {
+                        titulo: "Presentación",
+                        tipo: "radio",
+                        name: "opcion_parrillero",
+                        items: [
+                            { label: "Plato parrillero completo", img: "img/parrillero.jpg", checked: true }
+                        ]
+                    }
+                ]
+            },
+            waffles: {
+                titulo: "Waffles",
+                precio: "$40 MXN",
+                precioNum: 40,
+                img: "img/waffles.jpg",
+                desc: "Elige tus frutas y tus untables favoritos para tu waffle:",
+                grupos: [
+                    {
+                        titulo: "Frutas",
+                        tipo: "checkbox",
+                        items: [
+                            { label: "Fresa" },
+                            { label: "Durazno" },
+                            { label: "Plátano" }
+                        ]
+                    },
+                    {
+                        titulo: "Untables y Toppings",
+                        tipo: "checkbox",
+                        items: [
+                            { label: "Nutella" },
+                            { label: "Mermelada" },
+                            { label: "Lechera" },
+                            { label: "Chocolate" }
+                        ]
+                    }
+                ]
+            },
+            crepas: {
+                titulo: "Crepas",
+                precio: "$40 MXN",
+                precioNum: 40,
+                img: "img/crepas.jpg",
+                desc: "Elige tus frutas y tus untables favoritos para tu crepa:",
+                grupos: [
+                    {
+                        titulo: "Frutas",
+                        tipo: "checkbox",
+                        items: [
+                            { label: "Fresa" },
+                            { label: "Durazno" },
+                            { label: "Plátano" }
+                        ]
+                    },
+                    {
+                        titulo: "Untables y Toppings",
+                        tipo: "checkbox",
+                        items: [
+                            { label: "Nutella" },
+                            { label: "Mermelada" },
+                            { label: "Lechera" },
+                            { label: "Chocolate" }
+                        ]
+                    }
+                ]
+            },
+            frappes: {
+                titulo: "Frappés",
+                precio: "$45 MXN",
+                precioNum: 45,
+                img: "img/frappes-varios.jpg",
+                desc: "Elige el sabor de tu frappé:",
+                grupos: [
+                    {
+                        titulo: "Sabores disponibles",
+                        tipo: "radio",
+                        name: "sabor_frappe",
+                        items: [
+                            { label: "Oreo", img: "img/frappes-varios.jpg", checked: true },
+                            { label: "Mazapán", img: "img/frappes-varios.jpg" },
+                            { label: "Gansito", img: "img/frappes-varios.jpg" },
+                            { label: "Chocolate", img: "img/frappe.jpg" },
+                            { label: "Moca", img: "img/frappes-varios.jpg" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let itemActual = {};
+
+        function mostrarMenu() {
+            document.getElementById('menu-seccion').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function mostrarMenuYFiltrar(cat) {
+            mostrarMenu();
+            const pill = Array.from(document.querySelectorAll('.cat-pill')).find(p => p.textContent.toLowerCase().includes(cat));
+            if (pill) {
+                filtrarCategoria(cat, pill);
+            }
+        }
+
+        function filtrarCategoria(cat, elemento) {
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            elemento.classList.add('active');
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (cat === 'todos' || card.getAttribute('data-category') === cat) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filtrarProductos() {
+            const query = document.getElementById('buscador').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('.desc-short').textContent.toLowerCase();
+                if (title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function abrirProducto(clave) {
+            const prod = catalogo[clave];
+            if (!prod) return;
+
+            itemActual = {
+                titulo: prod.titulo,
+                precio: prod.precio,
+                precioNum: prod.precioNum,
+                imgUrl: prod.img,
+                cantidad: 1
+            };
+
+            document.getElementById('modal-title').textContent = prod.titulo;
+            document.getElementById('modal-price').textContent = prod.precio;
+            document.getElementById('modal-img').src = prod.img;
+            document.getElementById('modal-desc').textContent = prod.desc;
+            document.getElementById('qty-number').textContent = "1";
+
+            const contenedorOpciones = document.getElementById('modal-opciones');
+            contenedorOpciones.innerHTML = "";
+
+            prod.grupos.forEach(grupo => {
+                const h4 = document.createElement('h4');
+                h4.textContent = grupo.titulo;
+                contenedorOpciones.appendChild(h4);
+
+                const fila = document.createElement('div');
+                fila.className = 'options-wrap';
+
+                grupo.items.forEach(item => {
+                    const label = document.createElement('label');
+                    label.className = grupo.tipo === 'radio' ? 'opt-btn' : 'opt-check-pill';
+
+                    const input = document.createElement('input');
+                    input.type = grupo.tipo;
+                    if (grupo.name) input.name = grupo.name;
+                    input.value = item.label;
+                    if (item.checked) input.checked = true;
+
+                    if (grupo.tipo === 'radio' && item.img) {
+                        input.addEventListener('change', () => {
+                            document.getElementById('modal-img').src = item.img;
+                        });
+                    }
+
+                    const span = document.createElement('span');
+                    span.textContent = item.label;
+
+                    label.appendChild(input);
+                    label.appendChild(span);
+                    fila.appendChild(label);
+                });
+
+                contenedorOpciones.appendChild(fila);
+            });
+
+            document.getElementById('modal-detalle').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarDetalle() {
+            document.getElementById('modal-detalle').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function cambiarCantidad(num) {
+            let qty = parseInt(document.getElementById('qty-number').textContent);
+            qty = Math.max(1, qty + num);
+            document.getElementById('qty-number').textContent = qty;
+            itemActual.cantidad = qty;
+        }
+
+        function obtenerSeleccion() {
+            const seleccionados = Array.from(document.querySelectorAll('#modal-opciones input:checked')).map(el => el.value);
+            return seleccionados.length ? seleccionados.join(', ') : 'Estándar';
+        }
+
+        function enviarPedidoWhatsApp() {
+            const telefono = "525512345678";
+            const total = itemActual.precioNum * itemActual.cantidad;
+            const extras = obtenerSeleccion();
+            const mensaje = `¡Hola DAIAN! Me gustaría ordenar:\n• ${itemActual.cantidad}x ${itemActual.titulo} ($${total} MXN)\n• Opciones: ${extras}`;
+            const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+
+        const urlActual = window.location.href;
+        const qrContainer = document.getElementById("qrcode");
+        new QRCode(qrContainer, {
+            text: urlActual,
+            width: 150,
+            height: 150,
+            colorDark: "#1a0f08",
+            colorLight: "#ffffff"
+        });
+
+        function descargarQR() {
+            const img = qrContainer.querySelector("img");
+            if (img) {
+                const enlace = document.createElement("a");
+                enlace.href = img.src;
+                enlace.download = "QR-Menu-Daian.png";
+                enlace.click();
+            }
+        }
+    </script>
+</body>
+</html>
