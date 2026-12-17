@@ -265,7 +265,12 @@
             <div class="footer-info">
                 <h3>DAIAN - Sabor Único</h3>
                 <p><i class="fa-solid fa-utensils"></i> Alitas, Costillas, Plato Parrillero y Postres</p>
-                <p><i class="fa-brands fa-whatsapp"></i> Pedidos al: +52 55 1234 5678</p>
+                <p>
+                    <i class="fa-brands fa-whatsapp"></i> Pedidos y contacto:
+                    <a href="https://wa.me/525563401601" target="_blank" rel="noopener noreferrer">+52 55 6340 1601</a>
+                    /
+                    <a href="https://wa.me/525582511463" target="_blank" rel="noopener noreferrer">+52 55 8251 1463</a>
+                </p>
                 <p>© 2026 DAIAN. Todos los derechos reservados.</p>
             </div>
             <div class="footer-qr">
@@ -554,11 +559,11 @@
         }
 
         function enviarPedidoWhatsApp() {
-            const telefono = "525512345678";
+            const telefono = "5563401601";
             const total = itemActual.precioNum * itemActual.cantidad;
             const extras = obtenerSeleccion();
             const mensaje = `¡Hola DAIAN! Me gustaría ordenar:\n• ${itemActual.cantidad}x ${itemActual.titulo} ($${total} MXN)\n• Opciones: ${extras}`;
-            const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+            const url = `https://wa.me/52${telefono}?text=${encodeURIComponent(mensaje)}`;
             window.open(url, '_blank');
         }
 
